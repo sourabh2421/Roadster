@@ -70,12 +70,6 @@ npm run build
 - 24/7 availability information
 - NO contact forms (direct communication only)
 
-## 📱 Contact Information
-
-- **WhatsApp**: 9540771001
-- **Phone**: 9540771001 / 8470004900
-- **Instagram**: @r0adster_drive
-- **Address**: 13th St, Sector Alpha II, Brahmpur Rajraula Urf Nawada, UP 201310
 
 ## 🎨 Design System
 
