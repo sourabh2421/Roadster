@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BUSINESS_PHONE } from '../config/contact';
 import { motion, AnimatePresence } from 'framer-motion';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -186,7 +187,7 @@ const BookingModal = ({ isOpen, onClose, car }) => {
 
   const handleWhatsAppConfirm = () => {
     const message = generateWhatsAppMessage();
-    window.open(`https://wa.me/919540771001?text=${message}`, '_blank');
+    window.open(`https://wa.me/${BUSINESS_PHONE}?text=${message}`, '_blank');
     
     // Track WhatsApp click
     if (window.gtag) {

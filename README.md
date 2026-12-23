@@ -26,6 +26,17 @@ A premium lead-generation website for Roadster, a 24/7 self-drive car rental bus
 npm install --legacy-peer-deps
 ```
 
+## 🔐 Environment Variables
+
+Copy `.env.example` to `.env` for local development, and set the same
+variables in your hosting provider (e.g. Vercel) for production:
+
+- `MONGODB_URI` — MongoDB connection string (server-side only)
+- `VITE_ADMIN_PASSWORD` — password for the admin panel
+- `VITE_BUSINESS_PHONE` — primary business phone/WhatsApp number
+  (optional; falls back to the number in `src/config/contact.js`)
+- `VITE_BUSINESS_PHONE_ALT` — alternative business phone number (optional)
+
 ## 🚀 Development
 
 ```bash
@@ -92,7 +103,7 @@ npm run build
 ## 🔗 All WhatsApp Links Format
 
 ```
-https://wa.me/919540771001?text=[pre-filled message]
+https://wa.me/<business-number>?text=[pre-filled message]
 ```
 
 ## 🌟 Brand Identity

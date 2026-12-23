@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BUSINESS_PHONE, BUSINESS_PHONE_DISPLAY } from '../config/contact';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { Fuel, Users, Gauge, Star, Car as CarIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -210,7 +211,7 @@ const Fleet = () => {
                         Book Now
                       </button>
                       <a
-                        href={`https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20the%20${encodeURIComponent(car.name)}`}
+                        href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20the%20${encodeURIComponent(car.name)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => {
@@ -228,7 +229,7 @@ const Fleet = () => {
                         <FaWhatsapp className="text-lg" />
                       </a>
                       <a
-                        href="tel:+919540771001"
+                        href={`tel:+${BUSINESS_PHONE}`}
                         onClick={() => {
                           if (window.gtag) {
                             window.gtag('event', 'phone_click', {
@@ -346,7 +347,7 @@ const Fleet = () => {
                         Book Now
                       </button>
                       <a
-                        href={`https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20the%20${encodeURIComponent(car.name)}`}
+                        href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20the%20${encodeURIComponent(car.name)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => {
@@ -365,7 +366,7 @@ const Fleet = () => {
                         <span className="hidden sm:inline">WhatsApp</span>
                       </a>
                       <a
-                        href="tel:+919540771001"
+                        href={`tel:+${BUSINESS_PHONE}`}
                         onClick={() => {
                           if (window.gtag) {
                             window.gtag('event', 'phone_click', {
@@ -407,7 +408,7 @@ const Fleet = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%20need%20help%20choosing%20a%20car"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%20need%20help%20choosing%20a%20car`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -424,7 +425,7 @@ const Fleet = () => {
                 <span>Chat with Us</span>
               </a>
               <a
-                href="tel:+919540771001"
+                href={`tel:+${BUSINESS_PHONE}`}
                 onClick={() => {
                   if (window.gtag) {
                     window.gtag('event', 'phone_click', {
@@ -436,7 +437,7 @@ const Fleet = () => {
                 className="flex items-center justify-center gap-2 bg-white hover:bg-gray-200 text-black px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105"
               >
                 <FaPhoneAlt className="text-xl" />
-                <span>Call: 9540771001</span>
+                <span>Call: {BUSINESS_PHONE_DISPLAY}</span>
               </a>
             </div>
           </motion.div>

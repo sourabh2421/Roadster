@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BUSINESS_PHONE, BUSINESS_PHONE_ALT, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_ALT_DISPLAY } from '../config/contact';
 import { FaWhatsapp, FaInstagram, FaPhoneAlt } from 'react-icons/fa';
 import { MapPin, Mail } from 'lucide-react';
 
@@ -53,21 +54,21 @@ const Footer = () => {
             <h3 className="text-xl font-heading text-white mb-4">CONTACT</h3>
             <div className="space-y-3">
               <a
-                href="tel:+919540771001"
+                href={`tel:+${BUSINESS_PHONE}`}
                 className="flex items-center gap-2 text-gray-400 hover:text-racing-red transition-colors text-sm"
               >
                 <FaPhoneAlt className="text-racing-red" />
-                <span>9540771001</span>
+                <span>{BUSINESS_PHONE_DISPLAY}</span>
               </a>
               <a
-                href="tel:+918470004900"
+                href={`tel:+${BUSINESS_PHONE_ALT}`}
                 className="flex items-center gap-2 text-gray-400 hover:text-racing-red transition-colors text-sm"
               >
                 <FaPhoneAlt className="text-racing-red" />
-                <span>8470004900</span>
+                <span>{BUSINESS_PHONE_ALT_DISPLAY}</span>
               </a>
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-gray-400 hover:text-racing-red transition-colors text-sm"
