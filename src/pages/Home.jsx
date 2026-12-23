@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BUSINESS_PHONE, BUSINESS_PHONE_DISPLAY } from '../config/contact';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaPhoneAlt, FaInstagram, FaStar } from 'react-icons/fa';
@@ -157,7 +158,7 @@ const Home = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+              href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
@@ -175,7 +176,7 @@ const Home = () => {
             </a>
             
             <a
-              href="tel:+919540771001"
+              href={`tel:+${BUSINESS_PHONE}`}
               onClick={() => {
                 if (window.gtag) {
                   window.gtag('event', 'phone_click', {
@@ -620,7 +621,7 @@ const Home = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -638,7 +639,7 @@ const Home = () => {
               </a>
               
               <a
-                href="tel:+919540771001"
+                href={`tel:+${BUSINESS_PHONE}`}
                 onClick={() => {
                   if (window.gtag) {
                     window.gtag('event', 'phone_click', {
@@ -650,7 +651,7 @@ const Home = () => {
                 className="flex items-center gap-3 bg-white hover:bg-gray-200 text-black px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 shadow-xl"
               >
                 <FaPhoneAlt className="text-xl" />
-                <span>Call: 9540771001</span>
+                <span>Call: {BUSINESS_PHONE_DISPLAY}</span>
               </a>
             </div>
           </motion.div>

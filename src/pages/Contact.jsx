@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BUSINESS_PHONE, BUSINESS_PHONE_ALT, BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_ALT_DISPLAY } from '../config/contact';
 import { motion } from 'framer-motion';
 import { FaWhatsapp, FaPhoneAlt, FaInstagram, FaStar } from 'react-icons/fa';
 import { MapPin, Clock, Mail } from 'lucide-react';
@@ -20,7 +21,7 @@ const Contact = () => {
       title: 'WhatsApp',
       description: 'Fastest way to reach us',
       action: 'Message Us',
-      link: 'https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car',
+      link: `https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`,
       color: 'bg-green-600 hover:bg-green-700',
       eventType: 'whatsapp_click',
       eventParams: { source: 'contact_page', action: 'contact_card' },
@@ -28,9 +29,9 @@ const Contact = () => {
     {
       icon: <FaPhoneAlt className="w-12 h-12" />,
       title: 'Phone Call',
-      description: '9540771001 / 8470004900',
+      description: `${BUSINESS_PHONE_DISPLAY} / ${BUSINESS_PHONE_ALT_DISPLAY}`,
       action: 'Call Now',
-      link: 'tel:+919540771001',
+      link: `tel:+${BUSINESS_PHONE}`,
       color: 'bg-racing-red hover:bg-red-700',
       eventType: 'phone_click',
       eventParams: { source: 'contact_page', action: 'contact_card' },
@@ -327,7 +328,7 @@ const Contact = () => {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%20have%20a%20question"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%20have%20a%20question`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -345,7 +346,7 @@ const Contact = () => {
               </a>
               
               <a
-                href="tel:+919540771001"
+                href={`tel:+${BUSINESS_PHONE}`}
                 onClick={() => {
                   if (window.gtag) {
                     window.gtag('event', 'phone_click', {
@@ -357,7 +358,7 @@ const Contact = () => {
                 className="flex items-center justify-center gap-3 bg-white hover:bg-gray-200 text-black px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 shadow-xl"
               >
                 <FaPhoneAlt className="text-xl" />
-                <span>Call: 9540771001</span>
+                <span>Call: {BUSINESS_PHONE_DISPLAY}</span>
               </a>
             </div>
           </motion.div>
@@ -376,19 +377,19 @@ const Contact = () => {
           >
             <p className="mb-2">Alternative Phone Number</p>
             <a
-              href="tel:+918470004900"
+              href={`tel:+${BUSINESS_PHONE_ALT}`}
               onClick={() => {
                 if (window.gtag) {
                   window.gtag('event', 'phone_click', {
                     source: 'contact_page',
                     action: 'alternative_number',
-                    phone_number: '8470004900',
+                    phone_number: BUSINESS_PHONE_ALT_DISPLAY,
                   });
                 }
               }}
               className="text-2xl font-heading text-racing-red hover:text-red-400 transition-colors"
             >
-              8470004900
+              {BUSINESS_PHONE_ALT_DISPLAY}
             </a>
           </motion.div>
         </div>

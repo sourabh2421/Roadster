@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BUSINESS_PHONE } from '../config/contact';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -68,7 +69,7 @@ const Header = () => {
               
               {/* WhatsApp Button Desktop */}
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -128,7 +129,7 @@ const Header = () => {
 
       {/* Floating WhatsApp Button Mobile */}
       <motion.a
-        href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+        href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => {

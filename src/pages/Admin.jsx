@@ -15,6 +15,7 @@ const Admin = () => {
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [updatingReview, setUpdatingReview] = useState(null);
   const [activeTab, setActiveTab] = useState('bookings'); // 'bookings' or 'reviews'
+  const [actionError, setActionError] = useState('');
 
   // Fetch bookings when authenticated
   useEffect(() => {
@@ -42,6 +43,7 @@ const Admin = () => {
     setIsAuthenticated(false);
     setBookings([]);
     setReviews([]);
+    setActionError('');
   };
 
   const fetchBookings = async () => {
@@ -78,6 +80,7 @@ const Admin = () => {
 
   const updateBookingStatus = async (bookingId, newStatus) => {
     setUpdating(bookingId);
+    setActionError('');
     try {
       const response = await fetch(`/api/bookings/${bookingId}`, {
         method: 'PATCH',
@@ -97,11 +100,11 @@ const Admin = () => {
             : booking
         ));
       } else {
-        alert('Failed to update booking status');
+        setActionError('Failed to update booking status. Please try again.');
       }
     } catch (error) {
       console.error('Update error:', error);
-      alert('Network error. Please try again.');
+      setActionError('Network error. Please try again.');
     } finally {
       setUpdating(null);
     }
@@ -109,6 +112,7 @@ const Admin = () => {
 
   const updateReviewStatus = async (reviewId, newStatus) => {
     setUpdatingReview(reviewId);
+    setActionError('');
     try {
       const response = await fetch(`/api/reviews/${reviewId}`, {
         method: 'PATCH',
@@ -128,11 +132,11 @@ const Admin = () => {
             : review
         ));
       } else {
-        alert('Failed to update review status');
+        setActionError('Failed to update review status. Please try again.');
       }
     } catch (error) {
       console.error('Update review error:', error);
-      alert('Network error. Please try again.');
+      setActionError('Network error. Please try again.');
     } finally {
       setUpdatingReview(null);
     }
@@ -326,6 +330,21 @@ const Admin = () => {
 
       {/* Stats */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {actionError && (
+          <div
+            role="alert"
+            className="mb-8 flex items-center justify-between gap-4 bg-red-900/20 border border-red-600/40 text-red-300 rounded-lg px-4 py-3"
+          >
+            <span>{actionError}</span>
+            <button
+              onClick={() => setActionError('')}
+              className="text-red-300 hover:text-white font-semibold"
+              aria-label="Dismiss error"
+            >
+              ×
+            </button>
+          </div>
+        )}
         {activeTab === 'bookings' ? (
           <>
             {/* Booking Stats */}

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BUSINESS_PHONE, BUSINESS_PHONE_DISPLAY } from '../config/contact';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { Award, Clock, Shield, Users, Target, Zap } from 'lucide-react';
 
@@ -200,7 +201,7 @@ const About = () => {
             className="text-center mt-12"
           >
             <a
-              href="https://wa.me/919540771001?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20booking%20process"
+              href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20booking%20process`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-racing-red hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105"
@@ -268,7 +269,7 @@ const About = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a
-                href="https://wa.me/919540771001?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car"
+                href={`https://wa.me/${BUSINESS_PHONE}?text=Hi%2C%20I%27m%20interested%20in%20renting%20a%20car`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-black hover:bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 shadow-xl"
@@ -278,11 +279,11 @@ const About = () => {
               </a>
               
               <a
-                href="tel:+919540771001"
+                href={`tel:+${BUSINESS_PHONE}`}
                 className="flex items-center gap-3 bg-white hover:bg-gray-200 text-black px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 shadow-xl"
               >
                 <FaPhoneAlt className="text-xl" />
-                <span>Call: 9540771001</span>
+                <span>Call: {BUSINESS_PHONE_DISPLAY}</span>
               </a>
             </div>
           </motion.div>
